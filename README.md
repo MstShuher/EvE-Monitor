@@ -24,8 +24,11 @@
 - Галочка «Пауза 5 минут» глушит сирены на 5 минут.
 - Мини-окно поверх всех окон: по строке на каждого персонажа.
 - Проверка игроков на zKillboard и журнал встреченных игроков.
-- Светлая и тёмная тема.
-- Языки интерфейса: русский, английский, немецкий. Можно добавить свой.
+- **Тёмная тема** (тёмно-серый фон, белый текст) и светлая. Переключаются в меню «Тема» справа вверху.
+- **Несколько языков интерфейса:** русский, английский, немецкий. Меню «Язык» справа вверху.
+  - Свой язык добавляется легко: скопируйте папку `Localization\English` и переведите строки (см. [Языки интерфейса](#языки-интерфейса)).
+  - Нужен язык, которого нет? Напишите в [Issues](https://github.com/MstShuher/EvE-Monitor/issues), я его добавлю.
+- **Окно в браузере:** все таблицы можно открыть в браузере. Кнопка «Браузер» открывает `data\table.html`, а пока программа работает, та же страница доступна по адресу `http://localhost:8765/html` и сама обновляется каждые 2 секунды.
 
 ## Данные для других программ
 
@@ -96,6 +99,8 @@ The tool is read-only: it only takes screenshots of the game window and runs OCR
 
 Setup: download the repository (Code → Download ZIP), unpack it and run `EvE Monitor.exe` — nothing else to install. To build the exe from source yourself, run `build.bat`. Tesseract OCR 5.4.0 with language models is already included in the `tesseract` folder (Apache 2.0).
 
-The interface language and theme can be switched in the top-right menu. To add a language, copy `Localization\English` to a new folder and translate the right-hand side of each line. The game client itself must use the Russian language, because column names are read in Russian.
+Features: **dark theme** (and light), **several interface languages** (Russian, English, German) switched in the top-right menu, and a **browser view** — the "Browser" button opens `data\table.html`, and while the program runs the same page is served at `http://localhost:8765/html` and refreshes itself every 2 seconds.
+
+Adding a language is easy: copy `Localization\English` to a new folder and translate the right-hand side of each line. Need a language that is missing? Ask in [Issues](https://github.com/MstShuher/EvE-Monitor/issues) and it will be added. The game client itself must use the Russian language, because column names are read in Russian.
 
 License: MIT, see [LICENSE](LICENSE).
