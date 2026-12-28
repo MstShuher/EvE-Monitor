@@ -1,16 +1,109 @@
 # EvE Monitor
 
+A Windows tool that reads three EVE Online windows from the screen in real time: **Overview**, **Probe Scanner** and **Directional Scanner**. It saves everything it reads to files and raises a siren and a voice alert when danger appears.
+
+> The tool **only looks at the screen**: it takes a picture of the game window and recognizes the text (Tesseract OCR). It never clicks anything in the game, sends no input and does not read the client's memory.
+
+[Русская версия ниже](#русский)
+
+## Features
+
+- Reads the Overview, Probe Scanner and D-Scan about once every 1–2 seconds.
+- Watches several `EVE - Name` windows at once and labels each one with the character name.
+- **Loud siren:**
+  - a new unknown signature in the Probe Scanner (red on an orange background). The siren keeps going until the background is no longer orange;
+  - combat probes on D-Scan.
+- Normal siren:
+  - hostiles (red, orange, yellow name);
+  - red NPCs;
+  - neutrals (optional);
+  - the number of objects on D-Scan changed;
+  - dangerous ships (interdictors and heavy interdictors);
+  - a game window became unavailable.
+- Voice after the siren: "character name, alarm type".
+- "Pause 5 minutes" checkbox mutes the sirens for 5 minutes.
+- Mini window on top of all windows: one line per character.
+- zKillboard check for players and a log of every player met.
+- **Dark theme** (dark grey background, white text) and light theme, switched in the "Theme" menu in the top-right corner.
+- **Several interface languages:** Russian, English, German, chosen in the "Language" menu in the top-right corner.
+  - Adding your own language is easy: copy the `Localization\English` folder and translate the lines (see [Interface languages](#interface-languages)).
+  - Need a language that is missing? Ask in [Issues](https://github.com/MstShuher/EvE-Monitor/issues) and it will be added.
+- **Browser view:** all tables can be opened in a browser. The "Browser" button opens `data\table.html`. While the program runs, the same page is also available at `http://localhost:8765/html` and refreshes itself every 2 seconds.
+
+## Data for other programs
+
+Everything the tool reads is written to the `data\` folder right away. Other programs can read these files at the same time:
+
+| File | Contents |
+|---|---|
+| `data\live.json` | the latest scan of all windows (replaced atomically) |
+| `data\stream.jsonl` | every scan as a separate JSON line |
+| `data\table.html` | tables for the browser |
+| `data\alerts.txt` | alarm log |
+| `data\<name>\*.csv` | tables for each character |
+| `http://localhost:8765/` | the same JSON over HTTP (`/html` — the page) |
+
+## Installation
+
+Windows 10 or 11.
+
+1. Download the repository: green **Code → Download ZIP** button. Unpack it into any folder.
+2. Run **`EvE Monitor.exe`**. That's it, nothing else to install.
+
+If Windows shows "Windows protected your PC", click "More info" → "Run anyway". This happens because the program has no digital signature.
+
+To build the exe from source yourself, run `build.bat`. It builds `EvE Monitor.exe` from the `src` folder and starts it. Only .NET Framework 4 is needed, and it is already part of Windows. Visual Studio is not needed.
+
+Tesseract OCR is already included in the `tesseract` folder. It is Tesseract 5.4.0 by [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki) with the `rus` model from [tessdata_best](https://github.com/tesseract-ocr/tessdata_best) and `rusf`, `eng`, `engf` from [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). License: Apache 2.0, see `tesseract\README.txt`.
+
+On first start the program creates `settings.ini` and the `data\` folder by itself.
+
+### Game settings
+
+- The EVE client must be in Russian (column names are read in Russian).
+- The Overview, Probe Scanner and D-Scan windows must be visible. The game can be covered by other windows but **must not be minimized**: a minimized game draws no picture.
+
+## Interface languages
+
+Languages live in `Localization\<Language>\interface.txt`, each line looks like `key = text`.
+
+To add your own language:
+1. Copy the `English` folder, for example to `Polski`.
+2. Translate the right-hand side of each line, including `language_name`.
+
+The language shows up in the "Language" menu right away. Missing lines fall back to Russian. The program checks that all labels fit and writes a report to `Localization\text_check.txt`.
+
+## Structure
+
+```
+EvE Monitor.exe      the ready-to-run program
+src\                 C# source code (20 files), details: docs\code_map_ru.txt
+tesseract\           Tesseract OCR 5.4.0 with language models
+Localization\        interface languages
+training\digits.txt  digit samples for exact distance reading
+danger_ships.txt     list of dangerous ships for D-Scan
+ocr_fixes.txt        common recognition mistakes (wrong=right)
+docs\                user manual (manual_ru.txt) and code map
+build.bat            build the exe from src and start it
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+---
+
+## Русский
+
 Программа для Windows, которая в реальном времени читает с экрана три окна EVE Online: **обзорную панель**, **разведзонды** и **пеленгатор**. Она складывает прочитанное в файлы и включает сирену и голос, когда появляется опасность.
 
 > Программа **только смотрит на экран**: делает снимок окна игры и распознаёт текст (Tesseract OCR). Она ничего не нажимает в игре, не отправляет ввод и не читает память клиента.
 
-[English below](#english)
-
-## Возможности
+### Возможности
 
 - Читает обзорку, разведзонды и пеленгатор примерно раз в 1–2 секунды.
 - Следит сразу за несколькими окнами `EVE - Ник` и подписывает каждое ником персонажа.
-- **Супер сирена:**
+- **Громкая сирена:**
   - новая неизвестная сигнатура в разведзондах (красная на оранжевом фоне), сирена воет, пока фон не перестанет быть оранжевым;
   - боевые зонды на пеленгаторе.
 - Обычная сирена:
@@ -30,7 +123,7 @@
   - Нужен язык, которого нет? Напишите в [Issues](https://github.com/MstShuher/EvE-Monitor/issues), я его добавлю.
 - **Окно в браузере:** все таблицы можно открыть в браузере. Кнопка «Браузер» открывает `data\table.html`, а пока программа работает, та же страница доступна по адресу `http://localhost:8765/html` и сама обновляется каждые 2 секунды.
 
-## Данные для других программ
+### Данные для других программ
 
 Всё, что программа читает, она сразу пишет в папку `data\`. Другие программы могут читать эти файлы параллельно:
 
@@ -43,27 +136,27 @@
 | `data\<ник>\*.csv` | таблицы по каждому персонажу |
 | `http://localhost:8765/` | тот же JSON по HTTP (`/html` — страница) |
 
-## Установка
+### Установка
 
-Нужна Windows 10 или 11. Всё нужное для сборки (.NET Framework 4) уже есть в системе, Visual Studio не нужна.
+Нужна Windows 10 или 11.
 
 1. Скачайте репозиторий: зелёная кнопка **Code → Download ZIP**. Распакуйте в любую папку.
 2. Запустите **`EvE Monitor.exe`**. Всё, программа работает, ставить ничего не нужно.
 
 Если Windows покажет «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае». Так бывает, потому что у программы нет цифровой подписи.
 
-Собрать exe из исходников самому: запустите `build.bat`. Он соберёт `EvE Monitor.exe` из папки `src` и запустит программу. Visual Studio не нужна.
+Собрать exe из исходников самому: запустите `build.bat`. Он соберёт `EvE Monitor.exe` из папки `src` и запустит программу. Нужен только .NET Framework 4, он уже есть в Windows. Visual Studio не нужна.
 
 Tesseract OCR уже лежит в папке `tesseract`, ставить ничего не нужно. Это Tesseract 5.4.0 от [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki) с моделями `rus` из [tessdata_best](https://github.com/tesseract-ocr/tessdata_best) и `rusf`, `eng`, `engf` из [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). Лицензия Apache 2.0, подробности в `tesseract\README.txt`.
 
 При первом запуске программа сама создаст `settings.ini` и папку `data\`.
 
-### Настройки игры
+#### Настройки игры
 
 - Клиент EVE на русском языке (названия колонок читаются по-русски).
 - Окна обзорки, разведзондов и пеленгатора должны быть видны. Игру можно перекрывать другими окнами, но **не сворачивать**: свёрнутая игра не рисует картинку.
 
-## Языки интерфейса
+### Языки интерфейса
 
 Языки лежат в `Localization\<Язык>\interface.txt`, каждая строка имеет вид `ключ = текст`.
 
@@ -73,7 +166,7 @@ Tesseract OCR уже лежит в папке `tesseract`, ставить нич
 
 Язык сразу появится в меню «Язык». Если какой-то строки нет, будет русский текст. Программа сама проверяет, что надписи влезают, и пишет отчёт в `Localization\text_check.txt`.
 
-## Структура
+### Структура
 
 ```
 EvE Monitor.exe      готовая программа, запускать её
@@ -87,20 +180,6 @@ docs\                инструкция пользователя (manual_ru.tx
 build.bat            собрать exe из src и запустить
 ```
 
-## Лицензия
+### Лицензия
 
 MIT, см. файл [LICENSE](LICENSE).
-
-## English
-
-EvE Monitor is a Windows tool that reads three EVE Online windows from the screen in real time: Overview, Probe Scanner and Directional Scanner. It writes everything to JSON, CSV and HTML files, and to a local HTTP endpoint, so other programs can read the data in parallel. It also raises sirens and voice alerts: new unknown signatures and combat probes trigger the super siren; hostiles, red NPCs, d-scan changes, dangerous ships and unavailable windows trigger a normal siren.
-
-The tool is read-only: it only takes screenshots of the game window and runs OCR (Tesseract). It sends no input to the game and does not read client memory.
-
-Setup: download the repository (Code → Download ZIP), unpack it and run `EvE Monitor.exe` — nothing else to install. To build the exe from source yourself, run `build.bat`. Tesseract OCR 5.4.0 with language models is already included in the `tesseract` folder (Apache 2.0).
-
-Features: **dark theme** (and light), **several interface languages** (Russian, English, German) switched in the top-right menu, and a **browser view** — the "Browser" button opens `data\table.html`, and while the program runs the same page is served at `http://localhost:8765/html` and refreshes itself every 2 seconds.
-
-Adding a language is easy: copy `Localization\English` to a new folder and translate the right-hand side of each line. Need a language that is missing? Ask in [Issues](https://github.com/MstShuher/EvE-Monitor/issues) and it will be added. The game client itself must use the Russian language, because column names are read in Russian.
-
-License: MIT, see [LICENSE](LICENSE).
