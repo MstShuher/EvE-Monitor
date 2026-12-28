@@ -80,7 +80,7 @@ namespace EveMonitor
         static readonly Dictionary<string, DateTime> lastSay = new Dictionary<string, DateTime>();
         public static volatile bool VoiceOn = true;
         public static volatile int VoiceVol = 100;
-        // «тишина»: все сирены и голос молчат до этого времени
+        // «пауза 5 минут»: все сирены и голос молчат до этого времени
         public static DateTime MuteUntil = DateTime.MinValue;
         public static bool Muted { get { return DateTime.Now < MuteUntil; } }
         public static string MuteLeft { get { var l = MuteUntil - DateTime.Now; return l.TotalSeconds <= 0 ? "" : (int)l.TotalMinutes + ":" + l.Seconds.ToString("00"); } }
@@ -132,7 +132,7 @@ namespace EveMonitor
             p.Load(); player = p; p.PlaySync();
         }
         static readonly Dictionary<int, byte[]> wavCache = new Dictionary<int, byte[]>();
-        // сказать фразу русским голосом и дождаться конца (прерывается «Тишиной»)
+        // сказать фразу русским голосом и дождаться конца (прерывается «Паузой 5 минут»)
         static void Speak(string text, int vol, bool force)
         {
             if (syn == null)
@@ -156,7 +156,7 @@ namespace EveMonitor
         public static void Play(int kind, int volume, bool force)
         {
             Start();
-            if (!force && (Muted || loopOn)) return;   // тишина или идёт непрерывная тревога - не перебиваем
+            if (!force && (Muted || loopOn)) return;   // пауза или идёт непрерывная тревога - не перебиваем
             if (!force && (DateTime.Now - last).TotalSeconds < (kind == 1 ? 1.2 : 2.5)) return;
             last = DateTime.Now;
             lock (q)

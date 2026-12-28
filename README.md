@@ -44,8 +44,12 @@
 
 Нужна Windows 10 или 11. Всё нужное для сборки (.NET Framework 4) уже есть в системе, Visual Studio не нужна.
 
-1. Скачайте репозиторий (Code → Download ZIP) и распакуйте в любую папку.
-2. Запустите `build.bat`. Он соберёт `EvE Monitor.exe` и запустит программу.
+1. Скачайте репозиторий: зелёная кнопка **Code → Download ZIP**. Распакуйте в любую папку.
+2. Запустите **`EvE Monitor.exe`**. Всё, программа работает, ставить ничего не нужно.
+
+Если Windows покажет «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае». Так бывает, потому что у программы нет цифровой подписи.
+
+Собрать exe из исходников самому: запустите `build.bat`. Он соберёт `EvE Monitor.exe` из папки `src` и запустит программу. Visual Studio не нужна.
 
 Tesseract OCR уже лежит в папке `tesseract`, ставить ничего не нужно. Это Tesseract 5.4.0 от [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki) с моделями `rus` из [tessdata_best](https://github.com/tesseract-ocr/tessdata_best) и `rusf`, `eng`, `engf` из [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). Лицензия Apache 2.0, подробности в `tesseract\README.txt`.
 
@@ -69,6 +73,7 @@ Tesseract OCR уже лежит в папке `tesseract`, ставить нич
 ## Структура
 
 ```
+EvE Monitor.exe      готовая программа, запускать её
 src\                 исходный код C# (20 файлов), подробно: docs\code_map_ru.txt
 tesseract\           Tesseract OCR 5.4.0 с языковыми моделями
 Localization\        языки интерфейса
@@ -76,7 +81,7 @@ training\digits.txt  образцы цифр для точного чтения 
 danger_ships.txt     список опасных кораблей для пеленгатора
 ocr_fixes.txt        частые ошибки распознавания (неправильно=правильно)
 docs\                инструкция пользователя (manual_ru.txt) и описание кода
-build.bat            сборка и запуск
+build.bat            собрать exe из src и запустить
 ```
 
 ## Лицензия
@@ -89,7 +94,7 @@ EvE Monitor is a Windows tool that reads three EVE Online windows from the scree
 
 The tool is read-only: it only takes screenshots of the game window and runs OCR (Tesseract). It sends no input to the game and does not read client memory.
 
-Setup: download the repository, unpack it and run `build.bat`. Tesseract OCR 5.4.0 with language models is already included in the `tesseract` folder (Apache 2.0).
+Setup: download the repository (Code → Download ZIP), unpack it and run `EvE Monitor.exe` — nothing else to install. To build the exe from source yourself, run `build.bat`. Tesseract OCR 5.4.0 with language models is already included in the `tesseract` folder (Apache 2.0).
 
 The interface language and theme can be switched in the top-right menu. To add a language, copy `Localization\English` to a new folder and translate the right-hand side of each line. The game client itself must use the Russian language, because column names are read in Russian.
 

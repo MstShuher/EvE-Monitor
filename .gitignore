@@ -1,5 +1,6 @@
-# собранная программа
+# собранная программа: в репозитории лежит только готовый EvE Monitor.exe в корне
 *.exe
+!/EvE Monitor.exe
 !/tesseract/*.exe
 *.pdb
 *.bak
