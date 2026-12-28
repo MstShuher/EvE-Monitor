@@ -1,11 +1,9 @@
 # собранная программа
 *.exe
+!/tesseract/*.exe
 *.pdb
 *.bak
-# Tesseract ставится скриптом setup-tesseract.bat (слишком большой для git)
-/tesseract/
 # личные настройки и данные, которые программа создаёт сама
-/настройки.ini
-/данные/
-/Localization/проверка_текста.txt
-/temp/
+/settings.ini
+/data/
+/Localization/text_check.txt

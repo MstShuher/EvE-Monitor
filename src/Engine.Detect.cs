@@ -89,7 +89,7 @@ namespace EveMonitor
                 found.Add(p.Title);
             }
             lastDetect = DateTime.Now; LayoutDirty = false;
-            File.WriteAllLines(Path.Combine(ClientDir, "окна.txt"), Panels.Select(p => p.Title + ": " + (p.Has ? p.Rect.ToString() : "не найдено")), new UTF8Encoding(true));
+            File.WriteAllLines(Path.Combine(ClientDir, "windows.txt"), Panels.Select(p => p.Title + ": " + (p.Has ? p.Rect.ToString() : "не найдено")), new UTF8Encoding(true));
             return found.Count == 0 ? "окна не найдены" : "найдены: " + string.Join(", ", found);
         }
 

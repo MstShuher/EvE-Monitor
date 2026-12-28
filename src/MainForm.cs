@@ -135,7 +135,7 @@ namespace EveMonitor
             bPause.Click += (s, a) => { paused = !paused; bPause.Invalidate(); tip.SetToolTip(bPause, L.T(paused ? "btn_play_tip" : "btn_pause_tip")); if (paused) Siren.Loop(false, 3, 0); };
             bFind.Click += (s, a) => { lock (Engine.Clients) foreach (var c in Engine.Clients) c.LayoutDirty = true; status.Text = L.T("st_find"); };
             bFolder.Click += (s, a) => Process.Start("explorer.exe", "\"" + en.DataDir + "\"");
-            bHtml.Click += (s, a) => { var f = Path.Combine(en.DataDir, "таблица.html"); if (File.Exists(f)) Process.Start(f); };
+            bHtml.Click += (s, a) => { var f = Path.Combine(en.DataDir, "table.html"); if (File.Exists(f)) Process.Start(f); };
             bSnd.Click += (s, a) => { using (var f = new SirenForm(en)) f.ShowDialog(this); };
             bMini.Click += (s, a) => ToggleMini();
             cMute.CheckedChanged += (s, a) => { if (!sync) Siren.Mute(cMute.Checked); };

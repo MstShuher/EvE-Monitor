@@ -1,6 +1,6 @@
 ﻿// ================================================================
 // ДВИЖОК, часть 6: вывод данных.
-// CSV по персонажам, история, общий файл живые_данные.json, поток.jsonl, таблица.html и HTTP http://localhost:8765/.
+// CSV по персонажам, история, общий файл live.json, stream.jsonl, table.html и HTTP http://localhost:8765/.
 // ================================================================
 using System;
 using System.Collections.Generic;
@@ -71,7 +71,7 @@ namespace EveMonitor
             Seq++; LastTables = tables;
             string ts = time.ToString("yyyy-MM-dd HH:mm:ss.fff");
             bool hist = On("история", true);
-            string cdir = ClientDir, hdir = Path.Combine(cdir, "история");
+            string cdir = ClientDir, hdir = Path.Combine(cdir, "history");
             if (hist) Directory.CreateDirectory(hdir);
             foreach (var t in tables)
             {
@@ -79,10 +79,10 @@ namespace EveMonitor
                 var sb = new StringBuilder();
                 sb.AppendLine("Время;" + string.Join(";", cols.Select(Csv)));
                 for (int i = 0; i < t.Rows.Count; i++) sb.AppendLine(ts + ";" + string.Join(";", t.Rows[i].Concat(ExtraVals(t, i)).Select(Csv)));
-                WriteBom(Path.Combine(cdir, t.Title + ".csv"), sb.ToString());
+                WriteBom(Path.Combine(cdir, t.Key + ".csv"), sb.ToString());
                 if (hist && t.Rows.Count > 0 && t.Changed)
                 {
-                    string hf = Path.Combine(hdir, t.Title + " " + time.ToString("yyyy-MM-dd") + ".csv");
+                    string hf = Path.Combine(hdir, t.Key + " " + time.ToString("yyyy-MM-dd") + ".csv");
                     var hs = new StringBuilder();
                     string head = "Время;" + string.Join(";", cols.Select(Csv));
                     string lastHead = null;
@@ -177,8 +177,8 @@ namespace EveMonitor
                 liveJson = json;
                 try
                 {
-                    WriteAtomic(Path.Combine(dataDir, "живые_данные.json"), json);
-                    string stream = Path.Combine(dataDir, "поток.jsonl");
+                    WriteAtomic(Path.Combine(dataDir, "live.json"), json);
+                    string stream = Path.Combine(dataDir, "stream.jsonl");
                     if (File.Exists(stream) && new FileInfo(stream).Length > 50L * 1024 * 1024) { File.Delete(stream + ".old"); File.Move(stream, stream + ".old"); }
                     using (var fs = new FileStream(stream, FileMode.Append, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete))
                     { var bytes = Encoding.UTF8.GetBytes(json + "\n"); fs.Write(bytes, 0, bytes.Length); }
@@ -186,15 +186,15 @@ namespace EveMonitor
                 catch { }
 
                 var h = new StringBuilder();
-                h.Append("<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"2\"><title>EVE Монитор</title><style>");
+                h.Append("<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"2\"><title>EvE Monitor</title><style>");
                 h.Append("body{background:#111517;color:#d8dee2;font:14px Segoe UI,Arial,sans-serif;margin:16px}h1{font-size:18px;margin:18px 0 4px;color:#fff}h2{font-size:16px;margin:16px 0 6px;color:#8fd3ff}");
                 h.Append(".m{color:#8a959c;font-size:12px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #2b3338;padding:3px 7px;text-align:left;white-space:nowrap}th{background:#1d2428;color:#aeb9bf}.e{color:#ffb35c}.a{background:#5a1111;color:#fff;padding:6px 10px;margin:8px 0;border-radius:6px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}");
-                h.Append("</style></head><body><div class=\"m\">EVE Монитор · " + ts + " · окон EVE: " + cl.Count + (Siren.Muted ? " · ТИШИНА ещё " + Siren.MuteLeft : "") + "</div>");
+                h.Append("</style></head><body><div class=\"m\">EvE Monitor · " + ts + " · окон EVE: " + cl.Count + (Siren.Muted ? " · ТИШИНА ещё " + Siren.MuteLeft : "") + "</div>");
                 foreach (var c in cl) h.Append(c.ClientHtml);
                 if (cl.Count == 0) h.Append("<div class=\"e\">Окна EVE не найдены</div>");
                 h.Append("</body></html>");
                 liveHtml = h.ToString();
-                try { WriteBom(Path.Combine(dataDir, "таблица.html"), liveHtml); } catch { }
+                try { WriteBom(Path.Combine(dataDir, "table.html"), liveHtml); } catch { }
                 Journal.Flush(); Intel.SaveIfDue();
                 if (Dig.Dirty && (DateTime.Now - lastDigSave).TotalSeconds > 60) { try { Dig.Save(); } catch { } lastDigSave = DateTime.Now; }
             }

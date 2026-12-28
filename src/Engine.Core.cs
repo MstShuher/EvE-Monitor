@@ -1,7 +1,7 @@
 ﻿// ================================================================
 // ДВИЖОК, часть 1: основа.
 // Один объект Engine = одно окно EVE (один персонаж). Общие для всех окон вещи помечены static.
-// Здесь: поля, имя персонажа из заголовка окна, боевые зонды, создание движка, настройки.ini.
+// Здесь: поля, имя персонажа из заголовка окна, боевые зонды, создание движка, settings.ini.
 // ================================================================
 using System;
 using System.Collections.Generic;
@@ -51,7 +51,7 @@ namespace EveMonitor
         {
             string t = (title ?? "").Trim();
             if (t.StartsWith("EVE - ")) t = t.Substring(6); else if (t.StartsWith("EVE")) t = t.Substring(3).TrimStart(' ', '-');
-            return t.Length == 0 ? "EVE (вход)" : t;
+            return t.Length == 0 ? "EVE (login)" : t;
         }
         public string Name { get { return NameOf(Title); } }
         public string ClientDir
@@ -98,13 +98,13 @@ namespace EveMonitor
             TessExe = Path.Combine(dir, "tesseract\\tesseract.exe");
             TessData = Path.Combine(dir, "tesseract\\tessdata");
             TempDir = Path.Combine(Path.GetTempPath(), "EveMonitor");
-            DataDir = Path.Combine(dir, "данные");
+            DataDir = Path.Combine(dir, "data");
             Directory.CreateDirectory(TempDir); Directory.CreateDirectory(DataDir); gDataDir = DataDir;
             lock (initLock)
                 if (!inited)
                 {
                     LoadCfg();
-                    Dig = new Digits(Path.Combine(dir, "обучение\\цифры.txt")); LoadCorr();
+                    Dig = new Digits(Path.Combine(dir, "training\\digits.txt")); LoadCorr();
                     DangerShips.Load(dir); Intel.Init(DataDir); Journal.Init(DataDir);
                     inited = true;
                 }
@@ -116,22 +116,22 @@ namespace EveMonitor
         }
 
         // ---------- настройки ----------
-        public string CfgFile { get { return Path.Combine(Dir, "настройки.ini"); } }
-        // чтение настройки.ini (если файла нет - создаём с настройками по умолчанию)
+        public string CfgFile { get { return Path.Combine(Dir, "settings.ini"); } }
+        // чтение settings.ini (если файла нет - создаём с настройками по умолчанию)
         void LoadCfg()
         {
             if (!File.Exists(CfgFile))
                 File.WriteAllText(CfgFile,
-                    "; Настройки EVE Монитора\r\n" +
+                    "; Настройки EvE Monitorа\r\n" +
                     "; пауза между сканами в секундах; 0 - сканировать без пауз (максимально быстро)\r\nинтервал=0\r\n" +
                     "; увеличение картинки перед распознаванием (2 - быстро, 3 - точнее, но медленнее)\r\nувеличение=3\r\n" +
                     "; часть заголовка окна игры, чтобы следить только за одним клиентом (например MyPilot); пусто - за всеми окнами EVE\r\nокно=\r\n" +
-                    "; 1 - дописывать каждый скан в папку данные\\<ник>\\история\r\nистория=1\r\n" +
+                    "; 1 - дописывать каждый скан в папку data\\<ник>\\history\r\nистория=1\r\n" +
                     "язык_обзорная=rusf+engf\r\nязык_зонды=rus+eng\r\nязык_пеленгатор=rusf+engf\r\n" +
                     "; через сколько секунд заново искать окна на экране\r\nпоиск_окон=120\r\n" +
                     "; сирены: 1 - включено, 0 - выключено\r\nсирена_враги=1\r\nсирена_нейтралы=0\r\nсирена_зонды=1\r\nсирена_пеленгатор=1\r\n" +
                     "; звук: 0 - вой, 1 - пик-пик, 2 - клаксон, 3 - супер сирена; громкость 0-100\r\nзвук=0\r\nгромкость=80\r\n; звук супер сирены (новые красные сигнатуры, боевые зонды на пеленгаторе)\r\nзвук_зонды=3\r\n" +
-                    "; пеленгатор: бубледуйки и тяжёлые бубледуйки (список в опасные_корабли.txt)\r\nсирена_опасные=1\r\n" +
+                    "; пеленгатор: бубледуйки и тяжёлые бубледуйки (список в danger_ships.txt)\r\nсирена_опасные=1\r\n" +
                     "; сторож: окно EVE недоступно или закрылось; через сколько секунд\r\nсирена_сторож=1\r\nсторож_сек=15\r\n" +
                     "; голос после сирены «ник окна, тип тревоги»\r\nголос=1\r\nгромкость_голоса=100\r\n" +
                     "; проверка игроков на zKillboard и журнал игроков\r\nzkill=1\r\nжурнал=1\r\n; 1 - открывать мини-окно при запуске\r\nмини_окно=1\r\n" +
@@ -146,7 +146,7 @@ namespace EveMonitor
         public string Get(string k, string d) { string v; lock (Cfg) return Cfg.TryGetValue(k, out v) && v.Length > 0 ? v : d; }
         public int GetI(string k, int d) { int v; return int.TryParse(Get(k, ""), out v) ? v : d; }
         public bool On(string k, bool d) { return Get(k, d ? "1" : "0") == "1"; }
-        // изменить настройку и сразу записать её в настройки.ini
+        // изменить настройку и сразу записать её в settings.ini
         public void Set(string k, string v)
         {
             lock (Cfg)

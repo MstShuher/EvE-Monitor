@@ -50,10 +50,10 @@ namespace EveMonitor
             new[]{"трансверс","Трансверсальная скорость (м/с)"}, new[]{"угловая","Угловая скорость (град./сек.)"}, new[]{"скорос","Скорость"} };
 
         public static Dictionary<string, string> Corr = new Dictionary<string, string>();
-        // исправления.txt: частые ошибки распознавания слов (неправильно=правильно)
+        // ocr_fixes.txt: частые ошибки распознавания слов (неправильно=правильно)
         void LoadCorr()
         {
-            string cf = Path.Combine(Dir, "исправления.txt");
+            string cf = Path.Combine(Dir, "ocr_fixes.txt");
             if (!File.Exists(cf))
                 File.WriteAllText(cf, "; Исправления частых ошибок распознавания: неправильно=правильно (по целым словам)\r\nМаму=Navy\r\nМаиу=Navy\r\nНуепа=Hyena\r\nFlite=Elite\r\nТотадо=Tornado\r\nТгасе=Trace\r\n", new UTF8Encoding(true));
             foreach (var l in File.ReadAllLines(cf, Encoding.UTF8))

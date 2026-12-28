@@ -1,6 +1,6 @@
 ﻿// ================================================================
 // Журнал «кого видел»: каждое появление игрока на обзорке.
-// Пишет данные\журнал игроков.csv (все появления) и данные\игроки.csv (сводка по нику).
+// Пишет data\player_log.csv (все появления) и data\players.csv (сводка по нику).
 // ================================================================
 using System;
 using System.Collections.Generic;
@@ -35,11 +35,11 @@ namespace EveMonitor
         static string C(string s) { s = s ?? ""; return (s.Contains(";") || s.Contains("\"")) ? "\"" + s.Replace("\"", "\"\"") + "\"" : s; }
         static string P(string s) { return (s ?? "").Replace(";", ","); }
 
-        // загрузка сводки из данные\игроки.csv
+        // загрузка сводки из data\players.csv
         public static void Init(string dataDir)
         {
             dir = dataDir;
-            string f = Path.Combine(dir, "игроки.csv");
+            string f = Path.Combine(dir, "players.csv");
             if (!File.Exists(f)) return;
             try
             {
@@ -92,7 +92,7 @@ namespace EveMonitor
             }
             if (sb.Length > 0)
             {
-                string f = Path.Combine(dir, "журнал игроков.csv");
+                string f = Path.Combine(dir, "player_log.csv");
                 try
                 {
                     bool nw = !File.Exists(f);
@@ -106,7 +106,7 @@ namespace EveMonitor
                 var s = new StringBuilder("Ник;Первый раз;Последний раз;Сколько раз видели;Последний корабль;Кто;Кто видел;zKillboard\r\n");
                 lock (sum) foreach (var e in sum.Values.OrderByDescending(x => x.Last))
                     s.Append(P(e.Name) + ";" + e.First + ";" + e.Last + ";" + e.Count + ";" + P(e.Ship) + ";" + P(e.Who) + ";" + P(e.Seen) + ";" + P(e.Intel) + "\r\n");
-                try { File.WriteAllText(Path.Combine(dir, "игроки.csv"), s.ToString(), new UTF8Encoding(true)); } catch { }
+                try { File.WriteAllText(Path.Combine(dir, "players.csv"), s.ToString(), new UTF8Encoding(true)); } catch { }
             }
         }
     }

@@ -146,7 +146,7 @@ namespace EveMonitor
             LastAlertText = alerts[0]; LastAlertTime = DateTime.Now;
             Siren.Play(GetI("звук", 0), GetI("громкость", 80), false);
             foreach (var s in say.Distinct()) Siren.Say(Name + ", " + s, false);
-            try { File.AppendAllText(Path.Combine(DataDir, "тревоги.txt"), string.Join("", alerts.Select(a => DateTime.Now.ToString("yyyy-MM-dd ") + ts + "  [" + Name + "]  " + a + "\r\n")), new UTF8Encoding(false)); } catch { }
+            try { File.AppendAllText(Path.Combine(DataDir, "alerts.txt"), string.Join("", alerts.Select(a => DateTime.Now.ToString("yyyy-MM-dd ") + ts + "  [" + Name + "]  " + a + "\r\n")), new UTF8Encoding(false)); } catch { }
         }
 
         // супер сирена играет, пока хотя бы у одного окна есть супер тревога; голос повторяет, у кого именно

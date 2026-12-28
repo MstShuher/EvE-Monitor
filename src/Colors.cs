@@ -127,7 +127,7 @@ namespace EveMonitor
                 default: return Color.Empty;
             }
         }
-        // цвет кружка для HTML-страницы таблица.html
+        // цвет кружка для HTML-страницы table.html
         public static string Html(string n)
         {
             switch (n)

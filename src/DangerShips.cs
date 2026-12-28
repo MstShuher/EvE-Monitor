@@ -1,6 +1,6 @@
 ﻿// ================================================================
 // Опасные корабли на пеленгаторе: бубледуйки и тяжёлые бубледуйки.
-// Список читается из файла опасные_корабли.txt рядом с программой.
+// Список читается из файла danger_ships.txt рядом с программой.
 // ================================================================
 using System;
 using System.Collections.Generic;
@@ -22,7 +22,7 @@ using System.Windows.Forms;
 
 namespace EveMonitor
 {
-    // ---------------- опасные корабли на пеленгаторе (список в файле опасные_корабли.txt) ----------------
+    // ---------------- опасные корабли на пеленгаторе (список в файле danger_ships.txt) ----------------
     static class DangerShips
     {
         static List<Tuple<string[], string, string>> list = new List<Tuple<string[], string, string>>();
@@ -36,10 +36,10 @@ namespace EveMonitor
 
         static string[] Tok(string s) { return Regex.Split((s ?? "").ToLowerInvariant(), @"[^a-z0-9]+").Where(x => x.Length > 0).ToArray(); }
 
-        // читаем опасные_корабли.txt (если файла нет - создаём со списком по умолчанию)
+        // читаем danger_ships.txt (если файла нет - создаём со списком по умолчанию)
         public static void Load(string dir)
         {
-            File_ = Path.Combine(dir, "опасные_корабли.txt");
+            File_ = Path.Combine(dir, "danger_ships.txt");
             if (!File.Exists(File_)) File.WriteAllText(File_, Default, new UTF8Encoding(true));
             var l = new List<Tuple<string[], string, string>>();
             foreach (var line in File.ReadAllLines(File_, Encoding.UTF8))

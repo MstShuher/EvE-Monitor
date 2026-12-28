@@ -1,6 +1,6 @@
 ﻿// ================================================================
 // Проверка пилотов на zKillboard: ник -> ID через ESI (официальный сервис CCP) -> статистика убийств.
-// Работает в отдельном потоке, результаты хранятся в данные\zkillboard.csv.
+// Работает в отдельном потоке, результаты хранятся в data\zkillboard.csv.
 // ================================================================
 using System;
 using System.Collections.Generic;
@@ -44,7 +44,7 @@ namespace EveMonitor
             return Regex.Replace(n, @"\s+", " ").Trim(' ', '.', '-', '\'');
         }
 
-        // загрузка сохранённых результатов из данные\zkillboard.csv
+        // загрузка сохранённых результатов из data\zkillboard.csv
         public static void Init(string dataDir)
         {
             file = Path.Combine(dataDir, "zkillboard.csv");

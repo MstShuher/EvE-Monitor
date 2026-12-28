@@ -74,7 +74,7 @@ namespace EveMonitor
             { "st_alarm", "ТРЕВОГА" },
             { "st_super_probe", "СУПЕР СИРЕНА: новый неизвестный сигнал в зондах" },
             { "st_super_combat", "СУПЕР СИРЕНА: боевые зонды на пеленгаторе ({0})" },
-            { "st_textfix", "Проверка текста: не влезало надписей — {0}, размер исправлен (список: Localization\\проверка_текста.txt)" },
+            { "st_textfix", "Проверка текста: не влезало надписей — {0}, размер исправлен (список: Localization\\text_check.txt)" },
             { "mini_mute_line", "ПАУЗА — сирены молчат ещё {0}" },
             { "mini_no_eve", "Окна EVE не найдены" },
             { "mini_super", "СУПЕР СИРЕНА" },
@@ -152,7 +152,7 @@ namespace EveMonitor
             { "st_alarm", "ALARM" },
             { "st_super_probe", "SUPER SIREN: new unknown signal in probe scanner" },
             { "st_super_combat", "SUPER SIREN: combat probes on d-scan ({0})" },
-            { "st_textfix", "Text check: {0} labels did not fit, size fixed (list: Localization\\проверка_текста.txt)" },
+            { "st_textfix", "Text check: {0} labels did not fit, size fixed (list: Localization\\text_check.txt)" },
             { "mini_mute_line", "PAUSE — sirens silent for {0}" },
             { "mini_no_eve", "No EVE windows found" },
             { "mini_super", "SUPER SIREN" },
@@ -390,12 +390,12 @@ namespace EveMonitor
             }
         }
 
-        // записать отчёт о проверке в Localization\проверка_текста.txt
+        // записать отчёт о проверке в Localization\text_check.txt
         public static void Report(List<string> bad)
         {
             try
             {
-                File.WriteAllLines(Path.Combine(L.Dir, "проверка_текста.txt"),
+                File.WriteAllLines(Path.Combine(L.Dir, "text_check.txt"),
                     new[] { DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  язык: " + L.Current + "  не влезало: " + bad.Count }.Concat(bad), new UTF8Encoding(true));
             }
             catch { }

@@ -12,5 +12,5 @@ $files = (Get-ChildItem $src -Filter *.cs).FullName
 & $csc /nologo /target:winexe /optimize /codepage:65001 "/win32icon:$src\radar.ico" "/out:$exe" /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.dll /r:System.Web.Extensions.dll "/r:$speech" $files
 if ($LASTEXITCODE -ne 0) { Write-Host ''; Write-Host 'ОШИБКА СБОРКИ' -ForegroundColor Red; Read-Host 'Enter - закрыть'; exit 1 }
 Write-Host 'Собрано: EvE Monitor.exe' -ForegroundColor Green
-if (-not (Test-Path (Join-Path $dir 'tesseract\tesseract.exe'))) { Write-Host 'Нет папки tesseract - сначала запустите setup-tesseract.bat' -ForegroundColor Yellow; Read-Host 'Enter - закрыть'; exit 0 }
+if (-not (Test-Path (Join-Path $dir 'tesseract\tesseract.exe'))) { Write-Host 'Нет папки tesseract - скачайте репозиторий целиком' -ForegroundColor Yellow; Read-Host 'Enter - закрыть'; exit 0 }
 Start-Process -FilePath $exe -WorkingDirectory $dir

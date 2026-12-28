@@ -29,29 +29,27 @@
 
 ## Данные для других программ
 
-Всё, что программа читает, она сразу пишет в папку `данные\`. Другие программы могут читать эти файлы параллельно:
+Всё, что программа читает, она сразу пишет в папку `data\`. Другие программы могут читать эти файлы параллельно:
 
 | Файл | Что внутри |
 |---|---|
-| `данные\живые_данные.json` | последний скан всех окон (перезаписывается атомарно) |
-| `данные\поток.jsonl` | каждый скан отдельной строкой JSON |
-| `данные\таблица.html` | таблица для браузера |
-| `данные\тревоги.txt` | журнал тревог |
-| `данные\<ник>\*.csv` | таблицы по каждому персонажу |
+| `data\live.json` | последний скан всех окон (перезаписывается атомарно) |
+| `data\stream.jsonl` | каждый скан отдельной строкой JSON |
+| `data\table.html` | таблица для браузера |
+| `data\alerts.txt` | журнал тревог |
+| `data\<ник>\*.csv` | таблицы по каждому персонажу |
 | `http://localhost:8765/` | тот же JSON по HTTP (`/html` — страница) |
 
 ## Установка
 
 Нужна Windows 10 или 11. Всё нужное для сборки (.NET Framework 4) уже есть в системе, Visual Studio не нужна.
 
-1. Скачайте репозиторий (Code → Download ZIP) и распакуйте.
-2. Установите Tesseract 5.x для Windows от [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki).
-3. Запустите `setup-tesseract.bat`. Он скопирует Tesseract в папку `tesseract` рядом с программой и скачает языковые модели:
-   - `rus` из [tessdata_best](https://github.com/tesseract-ocr/tessdata_best);
-   - `rusf`, `eng`, `engf` из [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast).
-4. Запустите `build.bat`. Он соберёт `EvE Monitor.exe` и запустит программу.
+1. Скачайте репозиторий (Code → Download ZIP) и распакуйте в любую папку.
+2. Запустите `build.bat`. Он соберёт `EvE Monitor.exe` и запустит программу.
 
-При первом запуске программа сама создаст `настройки.ini` и папку `данные\`.
+Tesseract OCR уже лежит в папке `tesseract`, ставить ничего не нужно. Это Tesseract 5.4.0 от [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki) с моделями `rus` из [tessdata_best](https://github.com/tesseract-ocr/tessdata_best) и `rusf`, `eng`, `engf` из [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). Лицензия Apache 2.0, подробности в `tesseract\README.txt`.
+
+При первом запуске программа сама создаст `settings.ini` и папку `data\`.
 
 ### Настройки игры
 
@@ -66,19 +64,19 @@
 1. Скопируйте папку `English`, например в `Polski`.
 2. Переведите правую часть строк, включая `language_name`.
 
-Язык сразу появится в меню «Язык». Если какой-то строки нет, будет русский текст. Программа сама проверяет, что надписи влезают, и пишет отчёт в `Localization\проверка_текста.txt`.
+Язык сразу появится в меню «Язык». Если какой-то строки нет, будет русский текст. Программа сама проверяет, что надписи влезают, и пишет отчёт в `Localization\text_check.txt`.
 
 ## Структура
 
 ```
-src\                 исходный код C# (20 файлов), подробно: docs\Что где лежит.txt
+src\                 исходный код C# (20 файлов), подробно: docs\code_map_ru.txt
+tesseract\           Tesseract OCR 5.4.0 с языковыми моделями
 Localization\        языки интерфейса
-обучение\цифры.txt   образцы цифр для точного чтения расстояний
-опасные_корабли.txt  список опасных кораблей для пеленгатора
-исправления.txt      частые ошибки распознавания (неправильно=правильно)
-docs\                инструкция пользователя и описание кода
+training\digits.txt  образцы цифр для точного чтения расстояний
+danger_ships.txt     список опасных кораблей для пеленгатора
+ocr_fixes.txt        частые ошибки распознавания (неправильно=правильно)
+docs\                инструкция пользователя (manual_ru.txt) и описание кода
 build.bat            сборка и запуск
-setup-tesseract.bat  подготовка Tesseract
 ```
 
 ## Лицензия
@@ -91,10 +89,7 @@ EvE Monitor is a Windows tool that reads three EVE Online windows from the scree
 
 The tool is read-only: it only takes screenshots of the game window and runs OCR (Tesseract). It sends no input to the game and does not read client memory.
 
-Setup:
-1. Install [Tesseract for Windows (UB Mannheim)](https://github.com/UB-Mannheim/tesseract/wiki).
-2. Run `setup-tesseract.bat`.
-3. Run `build.bat`.
+Setup: download the repository, unpack it and run `build.bat`. Tesseract OCR 5.4.0 with language models is already included in the `tesseract` folder (Apache 2.0).
 
 The interface language and theme can be switched in the top-right menu. To add a language, copy `Localization\English` to a new folder and translate the right-hand side of each line. The game client itself must use the Russian language, because column names are read in Russian.
 

@@ -1,6 +1,6 @@
 ﻿// ================================================================
 // Классификатор цифр: исправляет ошибки распознавания чисел (перечёркнутый ноль EVE путают с 8, 9, 6).
-// Хранит образцы цифр в файле обучение\цифры.txt и сам дообучается на уверенно прочитанных цифрах.
+// Хранит образцы цифр в файле training\digits.txt и сам дообучается на уверенно прочитанных цифрах.
 // ================================================================
 using System;
 using System.Collections.Generic;
@@ -30,7 +30,7 @@ namespace EveMonitor
         string file; public bool Dirty; int learnCount;
         public double Limit = 9;
         public StringBuilder Log;
-        // загрузка образцов цифр из файла обучение\цифры.txt
+        // загрузка образцов цифр из файла training\digits.txt
         public Digits(string f) { file = f; Load(); }
         public int Distinct { get { lock (T) return T.Count(kv => char.IsDigit(kv.Key) && kv.Value.Count > 0); } }
         public bool Ready { get { lock (T) return "0689".All(c => T.ContainsKey(c) && T[c].Count > 0); } }

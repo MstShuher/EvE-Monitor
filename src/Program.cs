@@ -39,7 +39,7 @@ namespace EveMonitor
             }
             if (args.Length >= 2 && args[0] == "/test")
             {
-                // проверка на сохранённом снимке: EVE Монитор.exe /test снимок.png
+                // проверка на сохранённом снимке: EvE Monitor.exe /test снимок.png
                 try
                 {
                     en.Title = "EVE - test";
