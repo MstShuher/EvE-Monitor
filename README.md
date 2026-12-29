@@ -6,6 +6,13 @@ A Windows tool that reads three EVE Online windows from the screen in real time:
 
 [Русская версия ниже](#русский)
 
+## ⚠ Disclaimer
+
+- This is an unofficial tool. It is **not made, approved or supported by CCP Games**. CCP does not approve any third-party software and says such software is used at your own risk ([Third party applications](https://support.eveonline.com/hc/en-us/articles/5888034246428-Third-party-applications), [Third Party Policies](https://support.eveonline.com/hc/en-us/articles/8564030965660-Third-Party-Policies)).
+- The tool does not send input to the game, does not modify the client and does not read memory or network traffic. But screen-reading tools are a **grey zone**: CCP has not given any explicit permission for them, and its policy can change at any time.
+- **Watching several EVE windows at once is the riskiest mode.** In 2016 Team Security stated that overlays using elements of other EVE clients are against the rules, because they give real-time intel from other game instances without switching windows ([Team Security, 2016](https://www.eveonline.com/news/view/overlays-isk-buyer-amnesty-and-account-security)). Showing alarms and tables from several clients may fall under this. To watch only one window, set `окно=<part of window title>` in `settings.ini`.
+- You alone are responsible for your account. The author accepts no liability for warnings, bans or any other consequences (see also the no-warranty clause of the MIT license). If you are unsure, do not use the tool.
+
 ## Features
 
 - Reads the Overview, Probe Scanner and D-Scan about once every 1–2 seconds.
@@ -98,6 +105,13 @@ MIT, see [LICENSE](LICENSE).
 Программа для Windows, которая в реальном времени читает с экрана три окна EVE Online: **обзорную панель**, **разведзонды** и **пеленгатор**. Она складывает прочитанное в файлы и включает сирену и голос, когда появляется опасность.
 
 > Программа **только смотрит на экран**: делает снимок окна игры и распознаёт текст (Tesseract OCR). Она ничего не нажимает в игре, не отправляет ввод и не читает память клиента.
+
+### ⚠ Предупреждение
+
+- Это неофициальная программа. Она **не создана, не одобрена и не поддерживается CCP Games**. CCP не одобряет никакие сторонние программы и пишет, что их используют на свой риск ([Third party applications](https://support.eveonline.com/hc/en-us/articles/5888034246428-Third-party-applications), [Third Party Policies](https://support.eveonline.com/hc/en-us/articles/8564030965660-Third-Party-Policies)).
+- Программа не отправляет ввод в игру, не меняет клиент и не читает память или сетевой трафик. Но программы, которые читают экран, — это **серая зона**: явного разрешения CCP на них нет, и правила могут измениться в любой момент.
+- **Самый рискованный режим — слежение сразу за несколькими окнами EVE.** В 2016 году Team Security заявила, что оверлеи с элементами других клиентов EVE против правил: они дают разведданные в реальном времени из других окон игры без переключения ([Team Security, 2016](https://www.eveonline.com/news/view/overlays-isk-buyer-amnesty-and-account-security)). Тревоги и таблицы сразу с нескольких клиентов могут попасть под это. Чтобы следить только за одним окном, впишите в `settings.ini` строку `окно=<часть заголовка окна>`.
+- За свой аккаунт отвечаете только вы. Автор не несёт ответственности за предупреждения, баны и любые другие последствия (см. также отказ от гарантий в лицензии MIT). Если сомневаетесь — не используйте программу.
 
 ### Возможности
 
